@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cousin Comic Club Corporation</title>
+<meta name="claude:search" content="A game directory for the Cousin Comic Club Corporation, laid out like a page of comic panels. Each panel shows a picture, a short description and a Play link for one browser game. Members sign in with a club password to add, edit, reorder or remove games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Every game made by the Cousin Comic Club Corporation. Pick a panel and play.">
+<meta name="theme-color" content="#ffd21f">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-in">
+    <img class="seal" src="logo.svg" alt="" width="190" height="190">
+    <h1 aria-label="Cousin Comic Club Corporation"><span aria-hidden="true"><i class="c1">C</i>ousin <i class="c2">C</i>omic</span> <span aria-hidden="true"><i class="c3">C</i>lub <i class="c4">C</i>orporation</span></h1>
+    <p id="count">Games made by cousins. Pick one and play.</p>
+    <div class="who">
+      <button id="add" class="btn main" hidden>Add a game</button>
+      <button id="sign" class="btn">Member sign in</button>
+    </div>
+  </div>
+</header>
+<p id="bar" class="bar" role="status" hidden></p>
+<main id="page" class="page" aria-label="Games"></main>
+<footer><p>C.C.C.C. presents. Every game here runs in your browser, with nothing to install.</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<dialog id="login" aria-labelledby="login-t">
+  <form>
+    <h2 id="login-t">Member sign in</h2>
+    <label for="who">Your nickname</label>
+    <input id="who" autocomplete="nickname" maxlength="24" required>
+    <label for="pw">Club password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <label class="check"><input id="keep" type="checkbox" checked> Stay signed in on this device</label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button type="button" class="btn" data-close>Cancel</button><button class="btn main">Sign in</button></div>
+  </form>
+</dialog>
+
+<dialog id="unset" aria-labelledby="unset-t">
+  <form>
+    <h2 id="unset-t">Sign in isn't set up yet</h2>
+    <p>The person who owns the GitHub account does this once. Until then you can try the editor, but nothing you change is saved.</p>
+    <div class="row"><button type="button" class="btn" data-close>Cancel</button><button type="button" class="btn" id="practice">Try the editor</button><button type="button" class="btn main" id="goset">Set it up</button></div>
+  </form>
+</dialog>
+
+<dialog id="setup" aria-labelledby="setup-t">
+  <form>
+    <h2 id="setup-t">Set up the club password</h2>
+    <p>For the owner of the GitHub account. This takes about two minutes.</p>
+    <ol>
+      <li><a id="mk" target="_blank" rel="noopener">Make a key on GitHub</a>. The name and permission are filled in. Under <b>Repository access</b> choose <b>Only select repositories</b> and pick <b>c4</b>, then press <b>Generate token</b> and copy it.</li>
+      <li><label for="tok">Paste the key here</label><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..." required></li>
+      <li><label for="npw">Pick the club password</label><input id="npw" autocomplete="off" autocapitalize="none" spellcheck="false" required minlength="16"><button type="button" class="link" id="gen">Give me another one</button></li>
+    </ol>
+    <p class="note">The key is locked with the password before it leaves this page. Write the password down: it can't be looked up later, only replaced by doing this again.</p>
+    <p class="err" role="alert"></p>
+    <div class="row"><button type="button" class="btn" data-close>Cancel</button><button class="btn main">Turn on sign in</button></div>
+  </form>
+</dialog>
+
+<dialog id="edit" aria-labelledby="edit-t">
+  <form>
+    <h2 id="edit-t">Add a game</h2>
+    <label class="drop" id="drop" for="pic"><img id="prev" alt="" hidden><span id="hint">Choose a picture, or drop one here</span></label>
+    <input id="pic" class="sr" type="file" accept="image/*">
+    <label for="name">Game name</label><input id="name" maxlength="40" required>
+    <label for="url">Link to play it</label><input id="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://" required>
+    <label for="about">What do you do in it?</label><textarea id="about" rows="3" maxlength="170"></textarea>
+    <label for="by">Made by <small>(first names or nicknames, this page is public)</small></label><input id="by" maxlength="60">
+    <label class="check"><input id="multi" type="checkbox"> You can play it online with friends</label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button type="button" class="btn danger" id="del" hidden>Remove game</button><button type="button" class="btn" data-close>Cancel</button><button class="btn main" id="save">Add game</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
