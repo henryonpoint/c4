@@ -3,7 +3,7 @@
 {
 const REPO = 'henryonpoint/c4', BRANCH = 'main', API = `https://api.github.com/repos/${REPO}/contents/`, ROUNDS = 600000, STORE = 'c4-member';
 const $ = id => document.getElementById(id), te = new TextEncoder(), td = new TextDecoder();
-let games = [], me = null, practice = false, editing = null, newPic = null, order = Promise.resolve();
+let tag = '', games = [], me = null, practice = false, editing = null, newPic = null, order = Promise.resolve();
 const fresh = {}; // pictures added just now, shown before the site has rebuilt
 
 // ---------- small helpers ----------
@@ -16,6 +16,11 @@ const fail = (d, m) => { const e = $(d).querySelector('.err'); if (e) { e.textCo
 const open = d => { fail(d, ''); $(d).showModal(); };
 const pic = g => fresh[g.pic] || (/^covers\/[\w.-]+$/.test(g.pic || '') ? g.pic : 'logo.svg');
 
+// ---------- hashtags ----------
+const tidy = v => [...new Set((Array.isArray(v) ? v.join(' ') : String(v || '')).toLowerCase().split(/[\s,#]+/).map(t => t.replace(/[^\p{L}\p{N}_]/gu, '').slice(0, 20)).filter(Boolean))].slice(0, 6);
+const allTags = () => { const n = {}; for (const g of games) for (const t of tidy(g.tags)) n[t] = (n[t] || 0) + 1; return Object.keys(n).sort((a, b) => n[b] - n[a] || a.localeCompare(b)); };
+const chip = (t, on) => `<button type="button" class="tag" data-tag="${esc(t)}" aria-pressed="${on}">#${esc(t)}</button>`;
+
 // ---------- drawing the page ----------
 // Comic tiers: two panels, then three, and so on, never leaving one panel alone.
 const tiers = n => { const t = []; while (n > 0) { const k = Math.min(n, t.length % 2 ? 3 : 2); t.push(k); n -= k; } if (t.length > 1 && t.at(-1) === 1) { t.pop(); if (t.at(-1) === 2) t[t.length - 1] = 3; else t.splice(-1, 1, 2, 2); } return t; };
@@ -23,10 +28,13 @@ const panel = (g, i) => `<article class="panel" data-id="${esc(g.id)}">
   <a class="art" href="${esc(link(g.url))}" aria-label="Play ${esc(g.name)}"><img src="${esc(pic(g))}" alt="" ${i > 4 ? 'loading="lazy"' : ''}></a>
   <div class="words"><h3>${esc(g.name)}</h3>${g.about ? `<p>${esc(g.about)}</p>` : ''}${g.by ? `<p class="by">By ${esc(g.by)}</p>` : ''}
   <div class="go"><a class="btn" href="${esc(link(g.url))}" aria-label="Play ${esc(g.name)}">Play</a>${g.multi ? '<span class="pals">Play online with friends</span>' : ''}</div>
-  ${me ? `<div class="tools"><button class="btn" data-do="edit">Edit</button><button class="btn" data-do="up" ${i ? '' : 'disabled'} aria-label="Move ${esc(g.name)} earlier">Move up</button><button class="btn" data-do="down" ${i < games.length - 1 ? '' : 'disabled'} aria-label="Move ${esc(g.name)} later">Move down</button></div>` : ''}</div></article>`;
+  ${tidy(g.tags).length ? `<div class="tags">${tidy(g.tags).map(t => chip(t, t === tag)).join('')}</div>` : ''}
+  ${me ? `<div class="tools"><button class="btn" data-do="edit">Edit</button>${tag ? '' : `<button class="btn" data-do="up" ${i ? '' : 'disabled'} aria-label="Move ${esc(g.name)} earlier">Move up</button><button class="btn" data-do="down" ${i < games.length - 1 ? '' : 'disabled'} aria-label="Move ${esc(g.name)} later">Move down</button>`}</div>` : ''}</div></article>`;
 function draw() {
-  let i = 0;
-  $('page').innerHTML = games.length ? tiers(games.length).map(k => `<div class="tier ${['', 'one', 'two', 'three'][k]}">${games.slice(i, i + k).map(g => panel(g, i++)).join('')}</div>`).join('') : '<p class="empty">No games here yet. Sign in and add the first one.</p>';
+  const every = allTags(); if (!every.includes(tag)) tag = '';
+  const list = tag ? games.filter(g => tidy(g.tags).includes(tag)) : games, at = $('tagbar').scrollLeft; let i = 0;
+  $('tagbar').hidden = !every.length; $('tagbar').innerHTML = `<button type="button" class="tag" data-tag="" aria-pressed="${!tag}">All games</button>` + every.map(t => chip(t, t === tag)).join(''); $('tagbar').scrollLeft = at;
+  $('page').innerHTML = games.length ? tiers(list.length).map(k => `<div class="tier ${['', 'one', 'two', 'three'][k]}">${list.slice(i, i + k).map(g => panel(g, i++)).join('')}</div>`).join('') : '<p class="empty">No games here yet. Sign in and add the first one.</p>';
   $('page').querySelectorAll('.art img').forEach(m => m.onerror = () => { // a new picture can be a minute ahead of the site
     const g = games.find(x => x.id === m.closest('.panel').dataset.id); m.onerror = () => { m.onerror = null; m.src = 'logo.svg'; };
     m.src = g && /^covers\//.test(g.pic) ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${g.pic}` : 'logo.svg'; });
@@ -34,6 +42,13 @@ function draw() {
   $('add').hidden = !me; $('sign').textContent = me ? 'Sign out' : 'Member sign in';
   $('bar').hidden = !me; if (me) $('bar').textContent = practice ? 'Practice mode. You can try everything, but nothing is saved.' : `Signed in as ${me.name}. Your changes reach everyone in about a minute.`;
 }
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('#tagbar .tag, #page .tag'); if (!b) return; const inPage = !!b.closest('#page');
+  tag = b.dataset.tag === tag ? '' : b.dataset.tag; draw();
+  const c = [...$('tagbar').children].find(x => x.dataset.tag === tag); c.focus({ preventScroll: true }); $('tagbar').scrollLeft = c.offsetLeft - 20;
+  if (inPage) $('tagbar').scrollIntoView({ block: 'start' });
+});
 
 // ---------- talking to GitHub ----------
 async function gh(path, opt = {}, key = me?.key) {
@@ -110,8 +125,12 @@ function form(g) {
   editing = g; newPic = null; $('pic').value = '';
   $('edit-t').textContent = g ? `Edit ${g.name}` : 'Add a game'; $('save').textContent = g ? 'Save changes' : 'Add game'; $('del').hidden = !g; $('del').textContent = 'Remove game';
   $('name').value = g?.name || ''; $('url').value = g?.url || ''; $('about').value = g?.about || ''; $('by').value = g?.by || ''; $('multi').checked = !!g?.multi;
+  $('tags').value = tidy(g?.tags).map(t => '#' + t).join(' '); hints();
   show(g ? pic(g) : ''); open('edit'); $('edit').scrollTop = 0;
 }
+const hints = () => { const has = tidy($('tags').value); $('taghints').innerHTML = allTags().filter(t => !has.includes(t)).slice(0, 10).map(t => chip(t, false)).join(''); };
+$('tags').oninput = hints;
+$('taghints').onclick = e => { const b = e.target.closest('.tag'); if (!b) return; if (tidy($('tags').value).length >= 6) return fail('edit', 'Six hashtags is the most a game can have.'); $('tags').value = [...tidy($('tags').value), b.dataset.tag].map(t => '#' + t).join(' '); hints(); };
 const show = src => { $('prev').hidden = !src; if (src) $('prev').src = src; $('hint').textContent = src ? 'Change picture' : 'Choose a picture, or drop one here'; };
 async function take(file) {
   if (!file) return; fail('edit', '');
@@ -128,9 +147,9 @@ busy('edit', async () => {
   if (!name) throw Error('Give the game a name.');
   if (!was && !newPic) throw Error('Add a picture so people can see the game.');
   const id = was?.id || (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'game') + '-' + Math.random().toString(36).slice(2, 6);
-  const g = { name, url, about: $('about').value.trim(), by: $('by').value.trim(), multi: $('multi').checked };
+  const g = { name, url, about: $('about').value.trim(), by: $('by').value.trim(), multi: $('multi').checked, tags: tidy($('tags').value) };
   if (newPic) { g.pic = `covers/${id}-${Date.now().toString(36)}.jpg`; if (!practice) await put(g.pic, newPic.split(',')[1], `${me.name}: picture for ${name}`); fresh[g.pic] = newPic; }
-  await change(`${was ? 'edited' : 'added'} ${name}`, l => { const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...g }; else if (was) throw Error('Someone else just removed this game.'); else l.unshift({ id, ...g }); return l; });
+  await change(`${was ? 'edited' : 'added'} ${name}`, l => { const i = l.findIndex(x => x.id === id); if (i >= 0) l[i] = { ...l[i], ...g }; else if (was) throw Error('Someone else just removed this game.'); else l.unshift({ id, ...g }); return l; }); if (!was && tag) { tag = ''; draw(); }
   toast(practice ? 'Changed here only. Practice mode saves nothing.' : was ? 'Changes saved' : `${name} added`);
 });
 $('del').onclick = async () => {

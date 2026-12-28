@@ -5,7 +5,7 @@ A directory of every game the club has made: https://henryonpoint.github.io/c4/
 Plain HTML, CSS and JavaScript. No build step and no server.
 
 - `games.json` is the list of games, `covers/` holds their pictures.
-- Members sign in on the site with a nickname and the shared club password, then add, edit, reorder or remove games. Each change is a commit here with their nickname on it, so anything can be undone.
+- Members sign in on the site with a nickname and the shared club password, then add, edit, tag, reorder or remove games. Each change is a commit here with their nickname on it, so anything can be undone.
 
 ## Turn it on (GitHub owner, once)
 

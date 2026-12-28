@@ -8,7 +8,7 @@
 <meta name="description" content="Every game made by the Cousin Comic Club Corporation. Pick a panel and play.">
 <meta name="theme-color" content="#ffd21f">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="mast">
@@ -23,6 +23,7 @@
   </div>
 </header>
 <p id="bar" class="bar" role="status" hidden></p>
+<nav id="tagbar" class="tagbar" aria-label="Filter by hashtag" hidden></nav>
 <main id="page" class="page" aria-label="Games"></main>
 <footer><p>C.C.C.C. presents. Every game here runs in your browser, with nothing to install.</p></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -71,12 +72,13 @@
     <label for="name">Game name</label><input id="name" maxlength="40" required>
     <label for="url">Link to play it</label><input id="url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://" required>
     <label for="about">What do you do in it?</label><textarea id="about" rows="3" maxlength="170"></textarea>
+    <label for="tags">Hashtags <small>(up to 6)</small></label><input id="tags" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="#funny #racing"><div id="taghints" class="tags"></div>
     <label for="by">Made by <small>(first names or nicknames, this page is public)</small></label><input id="by" maxlength="60">
     <label class="check"><input id="multi" type="checkbox"> You can play it online with friends</label>
     <p class="err" role="alert"></p>
     <div class="row"><button type="button" class="btn danger" id="del" hidden>Remove game</button><button type="button" class="btn" data-close>Cancel</button><button class="btn main" id="save">Add game</button></div>
   </form>
 </dialog>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
