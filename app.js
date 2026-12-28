@@ -40,7 +40,7 @@ function draw() {
     m.src = g && /^covers\//.test(g.pic) ? `https://raw.githubusercontent.com/${REPO}/${BRANCH}/${g.pic}` : 'logo.svg'; });
   $('count').textContent = games.length ? `${games.length} game${games.length > 1 ? 's' : ''} made by cousins. Pick one and play.` : 'Games made by cousins.';
   $('add').hidden = !me; $('sign').textContent = me ? 'Sign out' : 'Member sign in';
-  $('bar').hidden = !me; if (me) $('bar').textContent = practice ? 'Practice mode. You can try everything, but nothing is saved.' : `Signed in as ${me.name}. Your changes reach everyone in about a minute.`;
+  $('bar').hidden = !me; if (me) $('bar').textContent = practice ? 'Practice mode. You can try everything, but nothing is saved.' : `Signed in as ${me.name}. Everyone sees your changes when they next open the page.`;
 }
 
 document.addEventListener('click', e => {
@@ -166,7 +166,10 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.close
 
 // ---------- start ----------
 async function load() {
-  try { games = window.C4_PREVIEW ? structuredClone(window.C4_PREVIEW) : await (await fetch('games.json?t=' + Date.now(), { cache: 'no-store' })).json(); draw(); }
+  try { if (window.C4_PREVIEW) games = structuredClone(window.C4_PREVIEW);
+    else try { games = (await pull(null)).list; } // straight from the repository, so edits show at once
+    catch { games = await (await fetch('games.json?t=' + Date.now(), { cache: 'no-store' })).json(); } // GitHub is busy: use the site's own copy
+    draw(); }
   catch { $('page').innerHTML = '<p class="empty">The games didn\'t load. Check your internet, then refresh.</p>'; }
 }
 load().then(async () => {
