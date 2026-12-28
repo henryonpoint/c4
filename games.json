@@ -16,19 +16,6 @@
     ]
   },
   {
-    "id": "paws-and-play-ignm",
-    "name": "Paws and Play",
-    "url": "https://pnp.semperninjai.workers.dev/",
-    "about": "Raise a tiny puppy into a full grown dog! This dog simulator is great for dog lovers",
-    "by": "Evie",
-    "multi": true,
-    "tags": [
-      "animals",
-      "hot"
-    ],
-    "pic": "covers/paws-and-play-ignm-my6q3r9s.jpg"
-  },
-  {
     "id": "act-natural",
     "name": "Act Natural",
     "url": "https://henryonpoint.github.io/actnatural/",
@@ -44,6 +31,19 @@
       "chaos",
       "hot"
     ]
+  },
+  {
+    "id": "paws-and-play-ignm",
+    "name": "Paws and Play",
+    "url": "https://pnp.semperninjai.workers.dev/",
+    "about": "Raise a tiny puppy into a full grown dog! This dog simulator is great for dog lovers",
+    "by": "Evie",
+    "multi": true,
+    "tags": [
+      "animals",
+      "hot"
+    ],
+    "pic": "covers/paws-and-play-ignm-my6q3r9s.jpg"
   },
   {
     "id": "unite-to-destroy-p49i",
