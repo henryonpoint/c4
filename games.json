@@ -1,20 +1,5 @@
 [
   {
-    "id": "tower-defense-v1re",
-    "name": "Tower Defense",
-    "url": "https://tdt.semperninjai.workers.dev/",
-    "about": "Defend your crystal by building your towers.",
-    "by": "Ant",
-    "multi": false,
-    "tags": [
-      "battle",
-      "blocks",
-      "building",
-      "fantasy"
-    ],
-    "pic": "covers/tower-defense-v1re-my9m3tdt.jpg"
-  },
-  {
     "id": "act-natural",
     "name": "Act Natural",
     "url": "https://henryonpoint.github.io/actnatural/",
@@ -29,6 +14,21 @@
       "animals",
       "chaos"
     ]
+  },
+  {
+    "id": "tower-defense-v1re",
+    "name": "Tower Defense",
+    "url": "https://tdt.semperninjai.workers.dev/",
+    "about": "Defend your crystal by building your towers.",
+    "by": "Ant",
+    "multi": false,
+    "tags": [
+      "battle",
+      "blocks",
+      "building",
+      "fantasy"
+    ],
+    "pic": "covers/tower-defense-v1re-my9m3tdt.jpg"
   },
   {
     "id": "shreddie",
