@@ -1,19 +1,5 @@
 [
   {
-    "id": "how-to-train-your-reaper-tloo",
-    "name": "How to Train Your Reaper",
-    "url": "https://htr.semperninjai.workers.dev/",
-    "about": "Find your target, complete your mission.",
-    "by": "Gaku and Jon",
-    "multi": false,
-    "tags": [
-      "battle",
-      "chaos",
-      "adventure"
-    ],
-    "pic": "covers/how-to-train-your-reaper-tloo-my9ivfjz.jpg"
-  },
-  {
     "id": "shreddie",
     "name": "Shreddie",
     "url": "https://henryonpoint.github.io/shreddie/",
@@ -27,6 +13,20 @@
       "racing",
       "chaos"
     ]
+  },
+  {
+    "id": "how-to-train-your-reaper-tloo",
+    "name": "How to Train Your Reaper",
+    "url": "https://htr.semperninjai.workers.dev/",
+    "about": "Find your target, complete your mission.",
+    "by": "Gaku and Jon",
+    "multi": false,
+    "tags": [
+      "battle",
+      "chaos",
+      "adventure"
+    ],
+    "pic": "covers/how-to-train-your-reaper-tloo-my9ivfjz.jpg"
   },
   {
     "id": "act-natural",
