@@ -1,20 +1,5 @@
 [
   {
-    "id": "shreddie",
-    "name": "Shreddie",
-    "url": "https://henryonpoint.github.io/shreddie/",
-    "about": "Snowboard and ski down seven wild mountains. Spin, flip, grab and knock your rivals into the snow.",
-    "by": "Henry",
-    "multi": true,
-    "pic": "covers/shreddie.jpg",
-    "tags": [
-      "snow",
-      "tricks",
-      "racing",
-      "chaos"
-    ]
-  },
-  {
     "id": "act-natural",
     "name": "Act Natural",
     "url": "https://henryonpoint.github.io/actnatural/",
@@ -27,6 +12,21 @@
       "funny",
       "driving",
       "animals",
+      "chaos"
+    ]
+  },
+  {
+    "id": "shreddie",
+    "name": "Shreddie",
+    "url": "https://henryonpoint.github.io/shreddie/",
+    "about": "Snowboard and ski down seven wild mountains. Spin, flip, grab and knock your rivals into the snow.",
+    "by": "Henry",
+    "multi": true,
+    "pic": "covers/shreddie.jpg",
+    "tags": [
+      "snow",
+      "tricks",
+      "racing",
       "chaos"
     ]
   },
