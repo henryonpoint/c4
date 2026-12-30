@@ -31,6 +31,19 @@
     ]
   },
   {
+    "id": "paws-and-play-ignm",
+    "name": "Paws and Play",
+    "url": "https://pnp.semperninjai.workers.dev/",
+    "about": "Raise a tiny puppy into a full grown dog! This dog simulator is great for dog lovers.",
+    "by": "Evie",
+    "multi": true,
+    "tags": [
+      "animals",
+      "openworld"
+    ],
+    "pic": "covers/paws-and-play-ignm-my6q3r9s.jpg"
+  },
+  {
     "id": "how-to-train-your-reaper-tloo",
     "name": "How to Train Your Reaper",
     "url": "https://htr.semperninjai.workers.dev/",
@@ -43,19 +56,6 @@
       "adventure"
     ],
     "pic": "covers/how-to-train-your-reaper-tloo-my9ivfjz.jpg"
-  },
-  {
-    "id": "paws-and-play-ignm",
-    "name": "Paws and Play",
-    "url": "https://pnp.semperninjai.workers.dev/",
-    "about": "Raise a tiny puppy into a full grown dog! This dog simulator is great for dog lovers.",
-    "by": "Evie",
-    "multi": true,
-    "tags": [
-      "animals",
-      "openworld"
-    ],
-    "pic": "covers/paws-and-play-ignm-my6q3r9s.jpg"
   },
   {
     "id": "corrupted-worlds-ba2f",
